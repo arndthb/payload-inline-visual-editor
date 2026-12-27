@@ -15,12 +15,6 @@ export const Media: CollectionConfig = {
     { name: 'caption', type: 'text' },
   ],
   upload: {
-    focalPoint: true,
-    imageSizes: [
-      { name: 'thumbnail', height: 300, position: 'centre', width: 400 },
-      { name: 'card', height: 600, position: 'centre', width: 900 },
-      { name: 'feature', height: 900, position: 'centre', width: 1600 },
-    ],
     mimeTypes: ['image/*'],
     staticDir: path.resolve(dirname, '../media'),
   },

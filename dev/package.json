@@ -25,7 +25,8 @@
     "payload-inline-visual-editor": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "sharp": "^0.35.3"
+    "sharp": "0.35.5",
+    "@payloadcms/transformer-sharp": "4.0.0-beta.15"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

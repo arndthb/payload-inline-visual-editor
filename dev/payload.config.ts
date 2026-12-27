@@ -4,6 +4,7 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import { visualEditor } from 'payload-inline-visual-editor'
 import sharp from 'sharp'
+import { sharpTransformer } from '@payloadcms/transformer-sharp'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
@@ -31,6 +32,15 @@ export default buildConfig({
   onInit: seed,
   plugins: [visualEditor({ debug: true })],
   secret: process.env.PAYLOAD_SECRET ?? 'pve-dev-secret',
-  sharp,
+  upload: {
+    transformers: [sharpTransformer({ sharp, collections: { media: {
+      focalPoint: true,
+      variants: [
+        { name: 'thumbnail', height: 300, position: 'centre', width: 400 },
+        { name: 'card', height: 600, position: 'centre', width: 900 },
+        { name: 'feature', height: 900, position: 'centre', width: 1600 },
+      ],
+    } } })],
+  },
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
 })
