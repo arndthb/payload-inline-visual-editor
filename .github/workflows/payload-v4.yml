@@ -48,3 +48,17 @@ jobs:
           PAYLOAD_SECRET: ci-only-disposable-secret
           NEXT_TELEMETRY_DISABLED: '1'
         run: pnpm --filter dev build
+      - name: Pack tested workspace packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/payload-v4-packages"
+          for package in core plugin react; do
+            (cd "packages/$package" && pnpm pack --pack-destination "$RUNNER_TEMP/payload-v4-packages")
+          done
+          ls -lh "$RUNNER_TEMP/payload-v4-packages"
+      - name: Upload installable beta packages
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: payload-inline-visual-editor-v4-beta-packages
+          path: ${{ runner.temp }}/payload-v4-packages/*.tgz
+          if-no-files-found: error
+          retention-days: 30
