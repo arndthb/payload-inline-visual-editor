@@ -210,10 +210,10 @@ export const visualEditor =
           ...withUrl.admin,
           components: {
             ...withUrl.admin?.components,
-            elements: {
-              ...withUrl.admin?.components?.elements,
+            edit: {
+              ...withUrl.admin?.components?.edit,
               beforeDocumentControls: [
-                ...(withUrl.admin?.components?.elements?.beforeDocumentControls ?? []),
+                ...(withUrl.admin?.components?.edit?.beforeDocumentControls ?? []),
                 controllerComponent(entityOptions, pluginOptions),
               ],
             },

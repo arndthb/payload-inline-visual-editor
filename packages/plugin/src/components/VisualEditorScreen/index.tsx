@@ -115,7 +115,7 @@ export const VisualEditorScreen = ({
       {/* The bare route skips DefaultTemplate — replicate its provider stack
           so the rendered edit view finds the contexts it expects */}
       <EntityVisibilityProvider visibleEntities={visibleEntities}>
-        <BulkUploadProvider drawerSlugPrefix={globalSlug ?? collectionSlug}>
+        <BulkUploadProvider modalSlugPrefix={globalSlug ?? collectionSlug}>
           <ActionsProvider>
             <PveShellContext.Provider value={shellValue}>
               {failed ? (

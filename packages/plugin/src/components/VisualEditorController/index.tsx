@@ -473,7 +473,7 @@ export const VisualEditorController = ({ blockOps, debug }: VisualEditorControll
     <Button
       buttonStyle="secondary"
       el="link"
-      size="small"
+      size="medium"
       to={viewHref}
       tooltip="Open the full-screen visual editor"
     >
@@ -544,7 +544,7 @@ export const VisualEditorController = ({ blockOps, debug }: VisualEditorControll
         buttonStyle={editMode ? 'primary' : 'secondary'}
         disabled={!connected}
         onClick={toggleEditMode}
-        size="small"
+        size="medium"
         tooltip={connected ? 'Highlight and edit marked regions on the page' : 'Waiting for the page to connect…'}
       >
         {editMode ? 'Editing on page' : 'Edit on page'}
@@ -555,12 +555,12 @@ export const VisualEditorController = ({ blockOps, debug }: VisualEditorControll
           <Button
             buttonStyle="secondary"
             onClick={() => shell.setPanelCollapsed(!shell.panelCollapsed)}
-            size="small"
+            size="medium"
           >
             {shell.panelCollapsed ? 'Show layout' : 'Hide layout'}
           </Button>
           {shell.toolbar.exit ? (
-            <Button buttonStyle="secondary" el="link" size="small" to={shell.exitUrl}>
+            <Button buttonStyle="secondary" el="link" size="medium" to={shell.exitUrl}>
               Exit
             </Button>
           ) : null}
