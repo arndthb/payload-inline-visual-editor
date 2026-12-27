@@ -52,8 +52,8 @@ describe('visualEditor config mutation', () => {
 
     expect(controlsOf(pages, 'edit')).toEqual([expect.objectContaining({ path: CONTROLLER_PATH })])
     expect(controlsOf(posts, 'edit')).toBeUndefined()
-    expect(controlsOf(header, 'elements')).toEqual([expect.objectContaining({ path: CONTROLLER_PATH })])
-    expect(controlsOf(footer, 'elements')).toBeUndefined()
+    expect(controlsOf(header, 'edit')).toEqual([expect.objectContaining({ path: CONTROLLER_PATH })])
+    expect(controlsOf(footer, 'edit')).toBeUndefined()
   })
 
   it('passes entity options through clientProps', () => {
