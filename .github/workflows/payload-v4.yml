@@ -40,7 +40,9 @@ jobs:
         env:
           PAYLOAD_SECRET: ci-only-disposable-secret
           NEXT_TELEMETRY_DISABLED: '1'
-        run: pnpm --filter dev generate:importmap
+        run: |
+          pnpm --filter dev generate:types
+          pnpm --filter dev generate:importmap
       - name: Build development application
         env:
           PAYLOAD_SECRET: ci-only-disposable-secret
