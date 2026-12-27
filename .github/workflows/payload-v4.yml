@@ -1,0 +1,48 @@
+name: Payload 4 compatibility
+on:
+  push:
+    branches: [feature/payload-v4]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - run: npm install --global pnpm@10.34.3
+      - name: Align workspace dependencies
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          for (const path of ['dev/package.json','test/package.json','packages/plugin/package.json','packages/react/package.json']) {
+            const p=JSON.parse(fs.readFileSync(path,'utf8'));
+            for(const section of ['dependencies','devDependencies','peerDependencies']) {
+              for(const name of Object.keys(p[section] ?? {})) {
+                if(name==='payload'||name.startsWith('@payloadcms/')) p[section][name]='4.0.0-beta.15';
+                if(name==='react'||name==='react-dom') p[section][name]='19.3.1';
+                if(name==='next') p[section][name]='16.5.2';
+              }
+            }
+            fs.writeFileSync(path,JSON.stringify(p,null,2)+'\n');
+          }
+          JS
+      - run: pnpm install --no-frozen-lockfile --strict-peer-dependencies
+      - run: pnpm build
+      - run: pnpm test
+      - name: Generate development import map
+        env:
+          PAYLOAD_SECRET: ci-only-disposable-secret
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: pnpm --filter dev generate:importmap
+      - name: Build development application
+        env:
+          PAYLOAD_SECRET: ci-only-disposable-secret
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: pnpm --filter dev build
