@@ -445,7 +445,7 @@ export const seed = async (payload: Payload): Promise<void> => {
       data: {
         _status: 'published',
         content: [
-          ...((doc.content ?? []) as Record<string, unknown>[]),
+          ...(doc.content ?? []),
           {
             blockType: 'relatedPosts',
             heading: 'Keep reading',
