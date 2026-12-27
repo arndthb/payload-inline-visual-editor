@@ -19,7 +19,7 @@ export const italic = (value: string): Inline => text(value, 2)
 const inline = (parts: (Inline | string)[]): Inline[] =>
   parts.map((part) => (typeof part === 'string' ? text(part) : part))
 
-export const p = (...parts: (Inline | string)[]): Child => ({
+export const p = (...parts: (Inline | string)[]) => ({
   type: 'paragraph' as const,
   children: inline(parts),
   textFormat: 0,
@@ -27,20 +27,20 @@ export const p = (...parts: (Inline | string)[]): Child => ({
   ...BLOCK,
 })
 
-export const h = (tag: 'h2' | 'h3', ...parts: (Inline | string)[]): Child => ({
+export const h = (tag: 'h2' | 'h3', ...parts: (Inline | string)[]) => ({
   type: 'heading' as const,
   children: inline(parts),
   tag,
   ...BLOCK,
 })
 
-export const quote = (...parts: (Inline | string)[]): Child => ({
+export const quote = (...parts: (Inline | string)[]) => ({
   type: 'quote' as const,
   children: inline(parts),
   ...BLOCK,
 })
 
-export const ul = (items: string[]): Child => ({
+export const ul = (items: string[]) => ({
   type: 'list' as const,
   children: items.map((item, index) => ({
     type: 'listitem' as const,
